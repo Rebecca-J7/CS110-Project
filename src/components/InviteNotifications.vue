@@ -203,7 +203,8 @@ async function acceptInvitation(invitation) {
     if (sharedFolderDoc.exists()) {
       // Add user to sharedWith array first
       await updateDoc(doc(firestore, 'sharedFolders', invitation.folderId), {
-        sharedWith: arrayUnion(userId.value)
+        sharedWith: arrayUnion(userId.value),
+        acceptedInvitationId: invitation.id
       })
       
       console.log('Added user to shared folder')

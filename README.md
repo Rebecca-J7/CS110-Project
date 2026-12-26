@@ -1,51 +1,75 @@
-# CS110
+# CS110 Project
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 social app built with Vite and Firebase. Users can create accounts, follow other users, publish posts, and save posts in folders.
 
-## Recommended IDE Setup
+## Requirements
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Node.js and npm
+- Firebase CLI and access to the Firebase project configured in `.firebaserc` for deployment
 
-## Customize configuration
+## Setup
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Install dependencies:
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Start the local development server:
 
 ```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+The app connects to the Firebase project configured in `src/firebaseResources.js`. Local development uses that Firebase project; it does not automatically connect to the Firebase emulators. Sign in or create an account from the `/login` page to test account-specific profiles, posts, and folders.
+
+## Tests and builds
+
+Run unit tests:
 
 ```sh
-npm run build
+npm run test:unit -- --run
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
+Open Cypress against the development server:
 
 ```sh
 npm run test:e2e:dev
 ```
 
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
+Build the production site:
 
 ```sh
 npm run build
+```
+
+To run Cypress against the production build, build first and then run:
+
+```sh
 npm run test:e2e
 ```
+
+## Firebase deployment
+
+Authenticate with the Firebase CLI using an account that has access to the project:
+
+```sh
+firebase login
+firebase projects:list
+```
+
+Deploy only the Firestore rules:
+
+```sh
+firebase deploy --only firestore:rules
+```
+
+Deploy the production build and the Firebase resources configured in `firebase.json`:
+
+```sh
+npm run deploy
+```
+
+On Windows PowerShell, if script execution policy blocks `npm` or `firebase`, use `npm.cmd` or `firebase.cmd` respectively (for example, `npm.cmd run dev`).

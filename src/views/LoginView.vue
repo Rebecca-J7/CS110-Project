@@ -39,7 +39,7 @@ const handleLogin = async ({ email: inputEmail, password, setMessage }) => {
       console.log(`Firestore doc created for user ${user.email}`)
     }
 
-    setLoggedIn(true, user.email)
+    setLoggedIn(true, user.email, user.uid)
     message.value = 'Login successful!'
     setMessage('')
     setTimeout(() => {
@@ -67,7 +67,7 @@ const handleCreate = async ({ email: inputEmail, password, setMessage }) => {
 
     userEmail.value = user.email
     userId.value = user.uid
-    setLoggedIn(true, user.email)
+    setLoggedIn(true, user.email, user.uid)
 
     message.value = 'Account created and logged in!'
     setMessage('')
